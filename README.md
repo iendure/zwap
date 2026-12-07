@@ -21,7 +21,7 @@
 
 </div>
 
-![ENDURE LeVault Project](https://github.com/iendure/zwap/blob/main/zwap.jpg?raw=true)
+![ENDURE LeVault Project](https://github.com/iendure/zwap/blob/main/og-image.jpg?raw=true)
 
 ## Executive Summary & Quick Start {#executive-summary}
 
