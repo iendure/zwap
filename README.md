@@ -504,17 +504,65 @@ git push origin v1.0.0
   </tr>
 </table>
 
-<details>
-<summary><strong>Author, Provenance &amp; Publishing Note</strong></summary>
 
-<br/>
 
-Created and maintained by **ENDURE** (`@iendure`) — **Fernando José Caicedo Albarello**, systems engineer with nearly 35 years in computing, independent consultant at [ego.cx](https://ego.cx), and author of *Intraconnected SEO* and *Upzal: The Upselling Book*. Zwap is part of the open-source tooling published under the ENDURE software lab for independent builders, sysadmins, and technical operators who value ownership, auditability, and small auditable Bash over heavy third-party dependencies.
 
-</details>
 
-<div align="center">
 
-`#zwap` `#endure` `#linux` `#swap` `#bash` `#sysadmin` `#devops-tools` `#fzf` `#swapon` `#self-hosted` `#open-source` `#knowledge-garden`
 
-</div>
+## Common Search Terms
+
+<sub>
+linux swap · swap partition · activate swap · swapon tool · swap manager ·
+bash swap script · interactive swap picker · fzf swap · fzf tool ·
+arch linux swap · debian swap · ubuntu swap · fedora swap · vps swap ·
+swap partition uuid · lsblk swap · /proc/swaps · swap activation tool ·
+dual boot swap · hibernation swap · swap file vs partition ·
+self-hosted linux tools · no saas sysadmin · sysadmin bash script ·
+linux tui tool · terminal ui bash · open source sysadmin tool ·
+shell script linux · bash automation linux · linux utility ·
+fzf picker bash · interactive bash script · bash dependency check ·
+linux system administration · devops bash tool · linux devops utility ·
+swap validation tool · least privilege sudo · swap activation without guesswork ·
+fzf interactive cli · bash menu tool
+</sub>
+
+## Tags
+
+<sub>
+linux · swap · swapon · swapoff · lsblk · fzf · bash · shell-script ·
+sysadmin · devops · system-administration · arch-linux · debian · ubuntu · fedora ·
+vps · dual-boot · hibernation · uuid · proc-swaps ·
+terminal-ui · interactive-cli · linux-utility · automation · self-hosted ·
+least-privilege · open-source · mit-license · endure · built-to-last
+</sub>
+
+## Part of ENDURE
+
+<p align="center"><a href="https://endure.digital/" title="ENDURE Digital Web Portal"><img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="ENDURE Digital" width="240" /></a></p>
+
+**Zwap is built and maintained by [ENDURE](https://endure.digital/)**,
+a house of focused, durable tools. Discover the full catalogue at
+[endure.digital/brands](https://endure.digital/brands).
+
+<p align="center">
+  <a href="https://endure.digital/">Website</a> ·
+  <a href="https://endure.digital/brands">ENDURE brands</a> ·
+  <a href="https://github.com/iendure">GitHub</a> ·
+  <a href="https://contact.endure.digital/">Contact ENDURE Digital</a> ·
+  <a href="https://w.endure.digital/">WhatsApp</a>
+</p>
+
+## ENDURE Ecosystem
+
+<p align="center">
+  <a href="https://endure.digital/en/lab/">Software Lab (EN)</a> ·
+  <a href="https://endure.digital/es/lab/">Software Lab (ES)</a> ·
+  <a href="https://www.instagram.com/endure.digital/">Instagram</a> ·
+  <a href="https://www.facebook.com/endure.digital/">Facebook</a> ·
+  <a href="https://www.youtube.com/@endure.digital/">YouTube</a> ·
+  <a href="https://www.youtube.com/channel/UCQv4j7F_mHMTt1unTHj_t9Q?sub_confirmation=1">Subscribe</a> ·
+  <a href="https://x.com/endure_digital">X</a>
+</p>
+
+<sub>© ENDURE (@iendure) — Fernando José Caicedo Albarello · [endure.digital](https://endure.digital/)</sub>
