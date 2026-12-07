@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://endure.digital">
-  <img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="Zwap Logo — Interactive Linux Swap Activation Tool" width="200" />
+  <img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="ZWAP Logo — Interactive Linux Swap Activation Tool" width="200" />
 </a>
 
-# Zwap
+# ZWAP
 
 ### *Interactive Swap Activation for Linux — Pick, Activate, Validate.*
 
