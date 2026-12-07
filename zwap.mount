@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ───────── Estilos ─────────
+BOLD="\e[1m"
+RED="\e[31m"
+GREEN="\e[32m"
+YELLOW="\e[33m"
+BLUE="\e[34m"
+RESET="\e[0m"
+
+hdr() { echo -e "\n${BOLD}${BLUE}▶ $1${RESET}"; }
+ok()  { echo -e "${BOLD}${GREEN}✔${RESET} $1"; }
+info(){ echo -e "${BOLD}${YELLOW}ℹ${RESET} $1"; }
+err() { echo -e "${BOLD}${RED}✖${RESET} $1"; }
+
+# ───────── Dependencias ─────────
+for cmd in lsblk swapon fzf awk sudo; do
+  command -v "$cmd" &>/dev/null || { err "Falta $cmd"; exit 1; }
+done
+
+# ───────── Detectar swaps existentes ─────────
+hdr "Detectando particiones swap en el sistema"
+
+mapfile -t ALL_SWAPS < <(
+  lsblk -nr -o UUID,FSTYPE | awk '$2=="swap" && $1!="" {print $1}'
+)
+
+if [[ ${#ALL_SWAPS[@]} -eq 0 ]]; then
+  err "No se detectaron particiones swap (ni activas ni inactivas)"
+  exit 1
+fi
+
+ok "Swaps detectadas:"
+for u in "${ALL_SWAPS[@]}"; do
+  echo -e "  • ${BOLD}$u${RESET}"
+done
+
+# ───────── Swaps activas ─────────
+mapfile -t ACTIVE_SWAPS < <(
+  awk 'NR>1 {print $1}' /proc/swaps \
+  | xargs -r lsblk -no UUID \
+  | grep -v '^$'
+)
+
+# ───────── Estado ─────────
+hdr "Estado actual"
+
+INACTIVE_SWAPS=()
+
+for u in "${ALL_SWAPS[@]}"; do
+  if printf '%s\n' "${ACTIVE_SWAPS[@]}" | grep -qx "$u"; then
+    echo -e "  ${GREEN}●${RESET} ${BOLD}$u${RESET} (activa)"
+  else
+    echo -e "  ${YELLOW}○${RESET} ${BOLD}$u${RESET} (no activa)"
+    INACTIVE_SWAPS+=("$u")
+  fi
+done
+
+# ───────── Selección ─────────
+if [[ ${#INACTIVE_SWAPS[@]} -eq 0 ]]; then
+  ok "No hay swaps disponibles para activar"
+  exit 0
+fi
+
+hdr "Selecciona una swap para activar"
+
+SELECTED_UUID=$(printf '%s\n' "${INACTIVE_SWAPS[@]}" | \
+  fzf --border \
+      --prompt="UUID ▶ " \
+      --header="Swaps NO activas")
+
+[[ -z "${SELECTED_UUID:-}" ]] && { err "Selección cancelada"; exit 1; }
+
+SWAP_DEV="/dev/disk/by-uuid/$SELECTED_UUID"
+
+# ───────── Activación ─────────
+hdr "Activando swap"
+
+info "Se solicitarán privilegios solo para esta operación"
+sudo swapon "$SWAP_DEV"
+ok "Swap activada"
+
+# ───────── Validación ─────────
+hdr "Validación final"
+
+if swapon --show | grep -q "$SWAP_DEV"; then
+  ok "Confirmado: la swap está activa"
+else
+  err "La swap no aparece como activa"
+  exit 1
+fi
+
+ok "Proceso finalizado correctamente"
