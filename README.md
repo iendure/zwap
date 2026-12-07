@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://endure.digital">
-  <img src="assets/logo.svg" alt="Zwap Logo — Interactive Linux Swap Activation Tool" width="200" />
+  <img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="Zwap Logo — Interactive Linux Swap Activation Tool" width="200" />
 </a>
 
 # Zwap
@@ -20,6 +20,8 @@
 `#linux` `#swap` `#bash` `#sysadmin` `#fzf` `#swapon` `#system-administration` `#devops-tools` `#shell-script` `#endure` `#zwap`
 
 </div>
+
+![ENDURE LeVault Project](https://github.com/iendure/zwap/blob/main/zwap.jpg?raw=true)
 
 ## Executive Summary & Quick Start {#executive-summary}
 
